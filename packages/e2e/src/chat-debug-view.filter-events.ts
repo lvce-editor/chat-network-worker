@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-network-worker.filter-events'
+export const name = 'chat-debug-view.filter-events'
 
+// This test needs a renderer with the chat network view and its fixture command.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator }) => {
