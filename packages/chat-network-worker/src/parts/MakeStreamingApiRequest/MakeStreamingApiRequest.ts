@@ -55,7 +55,7 @@ const parseSseFromReader = async (responseBody: Readonly<ReadableStream<Uint8Arr
     const { done: streamDone, value } = await reader.read()
     if (streamDone) {
       done = true
-    } else if (value) {
+    } else {
       remainder += decoder.decode(value, { stream: true })
     }
 

@@ -5,9 +5,9 @@ export const name = 'chat-debug-view.filter-events'
 // This test needs a renderer with the chat network view and its fixture command.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator }) => {
+export const test: Test = async ({ Command, expect, Locator, Main }) => {
   // arrange
-  await Command.execute('Main.openUri', 'chat-network://e2e-session-filter')
+  await Main.openUri('chat-network://e2e-session-filter')
   const chatNetwork = Locator('.chatNetwork')
   await expect(chatNetwork).toBeVisible()
 

@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "lib": ["esnext", "WebWorker"],
+    "lib": ["esnext", "webworker"],
     "checkJs": true,
     "module": "nodenext",
     "types": [],
@@ -19,6 +19,8 @@
     "allowImportingTsExtensions": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedSideEffectImports": true,
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "noUnusedParameters": true
   },
   "include": ["src", "test"]
