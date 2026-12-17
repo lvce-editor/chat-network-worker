@@ -14,6 +14,14 @@ export default defineConfig([
     },
   },
   {
+    // The root "overrides" pins @playwright/test to 1.60.0 because
+    // @lvce-editor/test-with-playwright-worker 14.6.0 pins 1.58.2 (override added with the Node 26 update in #31).
+    files: ['package.json'],
+    rules: {
+      'eslint-config/no-overrides': 'off',
+    },
+  },
+  {
     files: ['packages/e2e/src/**/*.ts'],
     rules: {
       '@typescript-eslint/prefer-readonly-parameter-types': 'off',

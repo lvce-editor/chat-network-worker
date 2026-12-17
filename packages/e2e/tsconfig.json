@@ -19,6 +19,8 @@
     "allowImportingTsExtensions": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedSideEffectImports": true,
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "noUnusedParameters": true
   },
   "include": ["src", "test"]
