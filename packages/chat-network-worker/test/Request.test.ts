@@ -34,7 +34,7 @@ test('makeApiRequest should return parsed json on success', async () => {
       },
       url: 'https://example.com/v1/chat/completions',
     })
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       body: {
         message: 'ok',
       },
@@ -67,7 +67,7 @@ test('makeApiRequest should return error object when http request fails', async 
       method: 'GET',
       url: 'https://example.com/v1/chat/completions',
     })
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       headers: {
         'content-type': 'text/plain',
       },
@@ -91,7 +91,7 @@ test('makeApiRequest should return error object when fetch throws', async () => 
       method: 'GET',
       url: 'https://example.com/v1/chat/completions',
     })
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       headers: {},
       response: 'network failure',
       statusCode: 0,
@@ -123,7 +123,7 @@ test('makeStreamingApiRequest should parse server side events', async () => {
       },
       url: 'https://example.com/v1/chat/completions?stream=true',
     })
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       body: [{ id: '1' }, 'plain text', '[DONE]'],
       headers: {
         'content-type': 'text/event-stream',
@@ -154,7 +154,7 @@ test('makeStreamingApiRequest should return error object for non-ok status', asy
       method: 'POST',
       url: 'https://example.com/v1/chat/completions?stream=true',
     })
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       headers: {
         'content-type': 'application/json',
       },
